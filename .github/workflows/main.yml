@@ -1,0 +1,44 @@
+name: Build Aether Rootless DEB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate Icons
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet pillow
+          .venv/bin/python generate_icons.py
+          rm -rf .venv
+
+      - name: Install Build Tools
+        run: brew install ldid xz dpkg
+
+      - name: Install Theos
+        run: |
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Download Patched iOS SDK
+        run: |
+          mkdir -p "$THEOS/sdks"
+          SDK_URL=$(curl -s https://api.github.com/repos/theos/sdks/releases/latest             | python3 -c "import sys,json; assets=json.load(sys.stdin)['assets']; print(next(a['browser_download_url'] for a in assets if 'iPhoneOS16.5.sdk.tar.xz' in a['name']))")
+          curl -L --fail -o /tmp/sdk.tar.xz "$SDK_URL"
+          tar -xJf /tmp/sdk.tar.xz -C "$THEOS/sdks"
+
+      - name: Build Rootless DEB
+        run: make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+
+      - name: Upload DEB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aether-rootless-deb
+          path: packages/*.deb

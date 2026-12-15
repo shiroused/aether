@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Общие</string>
+			<key>footerText</key>
+			<string>Большинство параметров применяются мгновенно без респринга.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Включить Aether</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>1. Визуал и анимации (UI)</string>
+			<key>footerText</key>
+			<string>Неоновая обводка по краю экрана, компактная пилюля поверх статус-бара и скругление карточек уведомлений.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>edgeGlowEnabled</string>
+			<key>label</key>
+			<string>Неоновая обводка (Edge Glow)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>edgeGlowOnCharge</string>
+			<key>label</key>
+			<string>Свечение при зарядке</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>edgeGlowOnNotif</string>
+			<key>label</key>
+			<string>Вспышка при уведомлении</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSegmentCell</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>key</key>
+			<string>edgeGlowTheme</string>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+			</array>
+			<key>validTitles</key>
+			<array>
+				<string>Cyber</string>
+				<string>Sunset</string>
+				<string>Emerald</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>5.0</real>
+			<key>min</key>
+			<real>2.0</real>
+			<key>max</key>
+			<real>12.0</real>
+			<key>showValue</key>
+			<true/>
+			<key>key</key>
+			<string>edgeGlowWidth</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>pillEnabled</string>
+			<key>label</key>
+			<string>Компактная «пилюля» (Aether Pill)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>roundedBannersEnabled</string>
+			<key>label</key>
+			<string>Скругление уведомлений</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>2. Жесты и тактильный отклик</string>
+			<key>footerText</key>
+			<string>Свайп влево/вправо по статус-бару меняет яркость. Двойной тап по пустой области Home/Lock блокирует экран.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>statusBarSwipeEnabled</string>
+			<key>label</key>
+			<string>Свайп статус-бара → Яркость</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>doubleTapLockEnabled</string>
+			<key>label</key>
+			<string>Двойной тап → Блокировка</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>hapticsEnabled</string>
+			<key>label</key>
+			<string>Виброотклик (Haptic Feedback)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSegmentCell</string>
+			<key>default</key>
+			<integer>1</integer>
+			<key>key</key>
+			<string>hapticStrength</string>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+			</array>
+			<key>validTitles</key>
+			<array>
+				<string>Light</string>
+				<string>Medium</string>
+				<string>Heavy</string>
+			</array>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>3. Телеметрия и энергосбережение</string>
+			<key>footerText</key>
+			<string>Выводит реальную температуру АКБ и мощность (Вт) в пилюле и автоматически включает режим энергосбережения при падении заряда.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>batteryTelemetryEnabled</string>
+			<key>label</key>
+			<string>Температура АКБ и Ватты в пилюле</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>autoLPMEnabled</string>
+			<key>label</key>
+			<string>Авто-режим энергосбережения</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<integer>20</integer>
+			<key>min</key>
+			<integer>10</integer>
+			<key>max</key>
+			<integer>50</integer>
+			<key>showValue</key>
+			<true/>
+			<key>key</key>
+			<string>autoLPMThreshold</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>Aether</string>
+</dict>
+</plist>

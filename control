@@ -1,0 +1,9 @@
+Package: com.aether.tweak
+Name: Aether
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: All-in-one rootless tweak for iOS 15.8.8+: Edge Glow, Compact Pill HUD, Status Bar Gestures, Haptics, Live Battery Watts/Temp & Auto Low Power Mode.
+Maintainer: Igorek
+Author: Igorek
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader

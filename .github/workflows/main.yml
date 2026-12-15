@@ -27,11 +27,10 @@ jobs:
           git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
-      - name: Download Patched iOS SDK
+            - name: Download Patched iOS SDK
         run: |
           mkdir -p "$THEOS/sdks"
-          SDK_URL=$(curl -s https://api.github.com/repos/theos/sdks/releases/latest             | python3 -c "import sys,json; assets=json.load(sys.stdin)['assets']; print(next(a['browser_download_url'] for a in assets if 'iPhoneOS16.5.sdk.tar.xz' in a['name']))")
-          curl -L --fail -o /tmp/sdk.tar.xz "$SDK_URL"
+          curl -L --fail -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz
           tar -xJf /tmp/sdk.tar.xz -C "$THEOS/sdks"
 
       - name: Build Rootless DEB
